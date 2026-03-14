@@ -69,47 +69,40 @@
       color: var(--muted);
       font-size: 14px;
       font-weight: 300;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
       line-height: 1.6;
     }
 
-    .otp-row {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 32px;
-    }
-
-    .otp-input {
-      width: 54px;
-      height: 62px;
+    input[name="otp"] {
+      width: 100%;
       background: var(--input-bg);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
+      padding: 16px 20px;
       color: var(--text);
       font-family: 'DM Mono', monospace;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 500;
       text-align: center;
+      letter-spacing: 0.3em;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      margin-bottom: 24px;
       -moz-appearance: textfield;
     }
-    .otp-input::-webkit-outer-spin-button,
-    .otp-input::-webkit-inner-spin-button { -webkit-appearance: none; }
-
-    .otp-input:focus {
+    input[name="otp"]::-webkit-outer-spin-button,
+    input[name="otp"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+    input[name="otp"]:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(200,245,90,0.12);
       background: #1e1e2a;
-      transform: translateY(-2px);
     }
-    .otp-input.filled {
-      border-color: rgba(200,245,90,0.45);
-      color: var(--accent);
+    input[name="otp"]::placeholder {
+      color: #3a3a50;
+      letter-spacing: 0.2em;
     }
 
-    .submit-btn {
+    button[type="submit"] {
       width: 100%;
       background: var(--accent);
       color: #0c0c0f;
@@ -120,63 +113,28 @@
       font-size: 15px;
       font-weight: 500;
       cursor: pointer;
-      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+      transition: opacity 0.2s, transform 0.15s;
       box-shadow: 0 4px 20px rgba(200,245,90,0.25);
     }
-    .submit-btn:hover:not(:disabled) { opacity: 0.88; transform: translateY(-1px); }
-    .submit-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    button[type="submit"]:hover { opacity: 0.88; transform: translateY(-1px); }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Enter <span>OTP</span></h1>
-    <p class="sub">We sent a 6-digit code to your registered email.</p>
+<div class="card">
+  <h1>Enter <span>OTP</span></h1>
+  <p class="sub">We sent a 6-digit code to your registered email.</p>
 
-    <div class="otp-row">
-      <input class="otp-input" type="number" inputmode="numeric" id="d1"/>
-      <input class="otp-input" type="number" inputmode="numeric" id="d2"/>
-      <input class="otp-input" type="number" inputmode="numeric" id="d3"/>
-      <input class="otp-input" type="number" inputmode="numeric" id="d4"/>
-      <input class="otp-input" type="number" inputmode="numeric" id="d5"/>
-      <input class="otp-input" type="number" inputmode="numeric" id="d6"/>
-    </div>
-
-    <button class="submit-btn" id="submitBtn" disabled>Verify</button>
-  </div>
-
-  <script>
-    const inputs = Array.from(document.querySelectorAll('.otp-input'));
-    const btn = document.getElementById('submitBtn');
-
-    inputs.forEach((inp, i) => {
-      inp.addEventListener('input', () => {
-        inp.value = inp.value.slice(-1);
-        inp.value ? inp.classList.add('filled') : inp.classList.remove('filled');
-        if (inp.value && i < inputs.length - 1) inputs[i + 1].focus();
-        btn.disabled = !inputs.every(d => d.value);
-      });
-
-      inp.addEventListener('keydown', e => {
-        if (e.key === 'Backspace' && !inp.value && i > 0) {
-          inputs[i - 1].value = '';
-          inputs[i - 1].classList.remove('filled');
-          inputs[i - 1].focus();
-          btn.disabled = true;
-        }
-      });
-
-      inp.addEventListener('paste', e => {
-        e.preventDefault();
-        const digits = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
-        digits.split('').forEach((d, j) => {
-          if (inputs[j]) { inputs[j].value = d; inputs[j].classList.add('filled'); }
-        });
-        inputs[Math.min(digits.length, 5)].focus();
-        btn.disabled = !inputs.every(d => d.value);
-      });
-    });
-
-    inputs[0].focus();
-  </script>
+  <form action="/verifyotp" method="POST">
+    <input
+            type="number"
+            name="otp"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="——————"
+            required
+    />
+    <button type="submit">Verify</button>
+  </form>
+</div>
 </body>
 </html>
