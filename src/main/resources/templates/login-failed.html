@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Failed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0e0404;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden;
+    }
+
+    /* red radial bleed */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(200,20,20,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* scanline overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,0.08) 3px,
+        rgba(0,0,0,0.08) 4px
+      );
+      pointer-events: none;
+    }
+
+    .icon {
+      font-size: 56px;
+      line-height: 1;
+      margin-bottom: 24px;
+      animation: pulse 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(220,40,40,0.7));
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.75; transform: scale(0.96); }
+    }
+
+    .code {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(90px, 22vw, 180px);
+      color: #c81414;
+      letter-spacing: 6px;
+      line-height: 1;
+      text-shadow:
+        0 0 30px rgba(220,30,30,0.6),
+        0 0 80px rgba(200,0,0,0.3),
+        4px 4px 0 #5a0000;
+      animation: glitch 4s infinite;
+      user-select: none;
+    }
+
+    @keyframes glitch {
+      0%,  94%, 100% { clip-path: none; transform: none; }
+      95% {
+        clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+        transform: translateX(-4px);
+      }
+      96% {
+        clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+        transform: translateX(4px);
+      }
+      97% { clip-path: none; transform: translateX(-2px); }
+    }
+
+    .label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 7vw, 52px);
+      color: #e84040;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      margin-top: -8px;
+      text-shadow: 0 0 20px rgba(220,40,40,0.5);
+    }
+
+    .message {
+      margin-top: 20px;
+      color: #8a4040;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .line {
+      width: 60px;
+      height: 2px;
+      background: #c81414;
+      margin: 20px auto 0;
+      box-shadow: 0 0 10px rgba(200,20,20,0.8);
+      animation: pulse 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="icon">⛔</div>
+  <div class="code">401</div>
+  <div class="label">Login Failed</div>
+  <div class="message">Authentication unsuccessful</div>
+  <div class="line"></div>
+</body>
+</html>

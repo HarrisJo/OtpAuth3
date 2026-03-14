@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Enter OTP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0c0c0f;
+      --panel: #13131a;
+      --border: #2a2a38;
+      --accent: #c8f55a;
+      --text: #f0f0f5;
+      --muted: #6b6b80;
+      --input-bg: #1a1a24;
+      --radius: 14px;
+    }
+
+    body {
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(200,245,90,0.06) 0%, transparent 70%);
+      top: -120px; right: -100px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 52px 48px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) both;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 span { color: var(--accent); }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 300;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .otp-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .otp-input {
+      width: 54px;
+      height: 62px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 24px;
+      font-weight: 500;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+      -moz-appearance: textfield;
+    }
+    .otp-input::-webkit-outer-spin-button,
+    .otp-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+    .otp-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200,245,90,0.12);
+      background: #1e1e2a;
+      transform: translateY(-2px);
+    }
+    .otp-input.filled {
+      border-color: rgba(200,245,90,0.45);
+      color: var(--accent);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #0c0c0f;
+      border: none;
+      border-radius: var(--radius);
+      padding: 15px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(200,245,90,0.25);
+    }
+    .submit-btn:hover:not(:disabled) { opacity: 0.88; transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Enter <span>OTP</span></h1>
+    <p class="sub">We sent a 6-digit code to your registered email.</p>
+
+    <div class="otp-row">
+      <input class="otp-input" type="number" inputmode="numeric" id="d1"/>
+      <input class="otp-input" type="number" inputmode="numeric" id="d2"/>
+      <input class="otp-input" type="number" inputmode="numeric" id="d3"/>
+      <input class="otp-input" type="number" inputmode="numeric" id="d4"/>
+      <input class="otp-input" type="number" inputmode="numeric" id="d5"/>
+      <input class="otp-input" type="number" inputmode="numeric" id="d6"/>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" disabled>Verify</button>
+  </div>
+
+  <script>
+    const inputs = Array.from(document.querySelectorAll('.otp-input'));
+    const btn = document.getElementById('submitBtn');
+
+    inputs.forEach((inp, i) => {
+      inp.addEventListener('input', () => {
+        inp.value = inp.value.slice(-1);
+        inp.value ? inp.classList.add('filled') : inp.classList.remove('filled');
+        if (inp.value && i < inputs.length - 1) inputs[i + 1].focus();
+        btn.disabled = !inputs.every(d => d.value);
+      });
+
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Backspace' && !inp.value && i > 0) {
+          inputs[i - 1].value = '';
+          inputs[i - 1].classList.remove('filled');
+          inputs[i - 1].focus();
+          btn.disabled = true;
+        }
+      });
+
+      inp.addEventListener('paste', e => {
+        e.preventDefault();
+        const digits = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
+        digits.split('').forEach((d, j) => {
+          if (inputs[j]) { inputs[j].value = d; inputs[j].classList.add('filled'); }
+        });
+        inputs[Math.min(digits.length, 5)].focus();
+        btn.disabled = !inputs.every(d => d.value);
+      });
+    });
+
+    inputs[0].focus();
+  </script>
+</body>
+</html>
